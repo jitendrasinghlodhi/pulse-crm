@@ -1,0 +1,39 @@
+{
+  "name": "crm-platform",
+  "version": "1.0.0",
+  "description": "Professional CRM Platform - Monday.com style",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\" \"npm run dev:worker\"",
+    "dev:web": "cd apps/web && npm run dev",
+    "dev:api": "cd apps/api && npm run dev", 
+    "dev:worker": "cd apps/worker && python main.py",
+    "build": "npm run build:web && npm run build:api",
+    "build:web": "cd apps/web && npm run build",
+    "build:api": "cd apps/api && npm run build",
+    "start": "concurrently \"npm run start:api\" \"npm run start:web\"",
+    "start:web": "cd apps/web && npm run start",
+    "start:api": "cd apps/api && npm run start",
+    "install:all": "npm install && cd apps/web && npm install && cd ../api && npm install && cd ../worker && pip install -r requirements.txt",
+    "db:start": "docker compose up -d postgres redis minio",
+    "db:setup": "docker compose up -d && sleep 5 && npm run db:migrate && npm run db:seed",
+    "db:migrate": "cd apps/api && npm run db:migrate",
+    "db:seed": "cd apps/api && npm run db:seed",
+    "test": "npm run test:api && npm run test:web",
+    "test:api": "cd apps/api && npm run test",
+    "test:web": "cd apps/web && npm run test",
+    "clean": "rm -rf node_modules apps/*/node_modules apps/*/.next apps/*/dist",
+    "lint": "cd apps/web && npm run lint && cd ../api && npm run lint"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
